@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Vishakha</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{
+  height:100%;
+  overflow:hidden;
+  font-family:'Inter',system-ui,sans-serif;
+  color:#fff;
+}
+
+body{
+  background:radial-gradient(circle at top,#5b1a24,#2a0b10 70%);
+}
+
+/* FLOATING ITEMS */
+.float{
+  position:fixed;
+  font-size:22px;
+  opacity:.4;
+  animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(0) rotate(0deg)}
+  to{transform:translateY(-120vh) rotate(360deg)}
+}
+
+/* CENTER CONTENT */
+.container{
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:2rem;
+}
+
+h2{
+  letter-spacing:.25em;
+  opacity:.7;
+}
+
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:3.5rem;
+  margin:1rem 0;
+}
+
+p{
+  max-width:600px;
+  line-height:1.7;
+  color:#f4eaea;
+}
+
+/* START SCREEN */
+#start{
+  position:fixed;
+  inset:0;
+  background:#1a070a;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  z-index:10;
+  letter-spacing:.3em;
+  color:#cbb;
+}
+</style>
+</head>
+
+<body>
+
+<div id="start">TAP TO BEGIN</div>
+
+<div class="container">
+  <div>
+    <h2>HAPPY BIRTHDAY</h2>
+    <h1>Vishakha</h1>
+    <p>
+      Wishing you a day filled with calm joy,  
+      soft moments, and a warmth that stays.
+    </p>
+  </div>
+</div>
+
+<!-- 🎵 MUSIC -->
+<audio id="music" loop>
+  <source src="birthday.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const start = document.getElementById("start");
+const music = document.getElementById("music");
+
+start.onclick = () => {
+  start.style.display = "none";
+
+  /* PLAY MUSIC */
+  music.volume = 0.6;
+  music.play().catch(e => console.log("Audio blocked:", e));
+
+  /* INSTANT FLOWERS + STARS (NO DELAY) */
+  burst();
+  setInterval(spawn, 1800);
+};
+
+function burst(){
+  for(let i=0;i<6;i++) spawn();
+}
+
+function spawn(){
+  const emojis = ["🌸","🌷","✨","⭐"];
+  const el = document.createElement("div");
+  el.className = "float";
+  el.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+  el.style.left = Math.random()*100 + "%";
+  el.style.top = "80%";
+  el.style.animationDuration = (14 + Math.random()*6) + "s";
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),20000);
+}
+</script>
+
+</body>
+</html>
